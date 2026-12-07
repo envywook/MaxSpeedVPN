@@ -649,10 +649,11 @@ object SubscriptionParser {
             if (host.isNotBlank()) put("headers", JSONObject().put("Host", host))
         })
         if (network == "grpc") put("grpcSettings", JSONObject().put("serviceName", path.removePrefix("/")))
-        if (network == "xhttp") put("xhttpSettings", JSONObject(xhttpOptions.toString()).apply {
+        if (network == "xhttp") put("xhttpSettings", JSONObject().apply {
             if (host.isNotBlank()) put("host", host)
             if (path.isNotBlank()) put("path", path)
             if (xhttpMode.isNotBlank()) put("mode", xhttpMode)
+            if (xhttpOptions.length() > 0) put("extra", JSONObject(xhttpOptions.toString()))
         })
     }
 
@@ -663,9 +664,10 @@ object SubscriptionParser {
         }
         val options = JSONObject(String(java.util.Base64.getDecoder().decode(normalized), StandardCharsets.UTF_8))
         val supported = setOf(
+            "xmux", "noGRPCHeader", "scMaxBufferedPosts", "scStreamUpServerSecs",
             "xPaddingBytes", "xPaddingObfsMode", "xPaddingKey", "xPaddingHeader", "xPaddingPlacement",
-            "xPaddingMethod", "uplinkHTTPMethod", "sessionPlacement", "sessionKey", "seqPlacement", "seqKey",
-            "uplinkDataPlacement", "uplinkDataKey", "uplinkChunkSize",
+            "xPaddingMethod", "uplinkHTTPMethod", "sessionPlacement", "sessionIDPlacement", "sessionKey",
+            "seqPlacement", "seqKey", "uplinkDataPlacement", "uplinkDataKey", "uplinkChunkSize",
         )
         val unsupported = options.keys().asSequence().filterNot(supported::contains).toList()
         require(unsupported.isEmpty()) {

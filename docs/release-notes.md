@@ -1,3 +1,18 @@
+# MaxSpeedVPN v0.1.33-alpha
+
+## Исправление XHTTP Selectel
+
+- XHTTP-параметры из `extra` теперь сохраняются в нативной структуре `xhttpSettings.extra`, а не переносятся на верхний уровень `xhttpSettings`;
+- импорт поддерживает используемые карточкой Selectel параметры `xmux`, `noGRPCHeader`, `scMaxBufferedPosts`, `scStreamUpServerSecs` и `sessionIDPlacement`;
+- добавлены регрессионные тесты точной структуры `packet-up` карточки Selectel.
+
+## Проверка
+
+- полный JVM unit suite, Android lint и debug APK;
+- итоговая структура проверена официальным Xray-core 26.7.28 (`Configuration OK`).
+
+---
+
 # MaxSpeedVPN v0.1.32-alpha
 
 ## Надёжность и импорт

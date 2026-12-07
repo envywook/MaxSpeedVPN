@@ -3,6 +3,7 @@ package com.envy.maxspeedvpn.subscription
 import com.envy.maxspeedvpn.core.SingBoxConfigConverter
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Base64
@@ -144,9 +145,47 @@ class SubscriptionParserTest {
     }
 
     @Test
+    fun `imports Selectel packet-up xhttp extra without dropping native options`() {
+        val extra = Base64.getUrlEncoder().withoutPadding().encodeToString(
+            """{"xmux":{"maxConnections":2,"hMaxRequestTimes":"100-200","hMaxReusableSecs":"300-600"},"xPaddingKey":"v","noGRPCHeader":true,"seqPlacement":"query","xPaddingBytes":"1-32","xPaddingMethod":"tokenish","uplinkHTTPMethod":"POST","xPaddingObfsMode":true,"xPaddingPlacement":"query","scMaxBufferedPosts":30,"sessionIDPlacement":"query","uplinkDataPlacement":"body"}""".toByteArray(),
+        )
+        val profile = SubscriptionParser.parse(
+            "subscription",
+            "vless://11111111-1111-1111-1111-111111111111@cdn.example:443?encryption=none&type=xhttp&path=%2Fapi%2Fv0%2Fstream.ts&host=cdn.example&mode=packet-up&extra=$extra&security=tls&sni=cdn.example&fp=chrome&alpn=h2#Selectel",
+        ).single()
+        val stream = JSONObject(profile.config).getJSONArray("outbounds").getJSONObject(0)
+            .getJSONObject("streamSettings")
+        val xhttp = stream.getJSONObject("xhttpSettings")
+        val nativeExtra = xhttp.getJSONObject("extra")
+
+        assertEquals("packet-up", xhttp.getString("mode"))
+        assertEquals(2, nativeExtra.getJSONObject("xmux").getInt("maxConnections"))
+        assertTrue(nativeExtra.getBoolean("noGRPCHeader"))
+        assertEquals(30, nativeExtra.getInt("scMaxBufferedPosts"))
+        assertEquals("query", nativeExtra.getString("sessionIDPlacement"))
+        assertEquals("1-32", nativeExtra.getString("xPaddingBytes"))
+        assertFalse(xhttp.has("xmux"))
+        assertFalse(xhttp.has("noGRPCHeader"))
+        assertEquals("cdn.example", stream.getJSONObject("tlsSettings").getString("serverName"))
+    }
+
+    @Test
+    fun `keeps XHTTP without extra free of a synthetic extra object`() {
+        val profile = SubscriptionParser.parse(
+            "subscription",
+            "vless://11111111-1111-1111-1111-111111111111@xhttp.example:443?encryption=none&type=xhttp&path=%2Fstream&mode=auto&security=tls&sni=xhttp.example#XHTTP",
+        ).single()
+        val xhttp = JSONObject(profile.config).getJSONArray("outbounds").getJSONObject(0)
+            .getJSONObject("streamSettings").getJSONObject("xhttpSettings")
+
+        assertEquals("auto", xhttp.getString("mode"))
+        assertFalse(xhttp.has("extra"))
+    }
+
+    @Test
     fun `still rejects unrelated XHTTP extra options`() {
         val extra = Base64.getUrlEncoder().withoutPadding()
-            .encodeToString("""{"xmux":{"maxConcurrency":"4"}}""".toByteArray())
+            .encodeToString("""{"definitelyUnknownOption":true}""".toByteArray())
         val report = SubscriptionParser.parseReport(
             "subscription",
             "vless://11111111-1111-1111-1111-111111111111@xhttp.example:443?security=tls&type=xhttp&extra=$extra",

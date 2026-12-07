@@ -1,13 +1,16 @@
 <p align="center">
-  <img src="docs/assets/maxspeedvpn-logo.jpg" alt="MaxSpeedVPN — Android VPN client" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/header/graph.svg?title=MaxSpeedVPN&amp;subtitle=ANDROID+VPN+CLIENT&amp;logo=android&amp;logoColor=3DDC84&amp;mode=dark&amp;align=left&amp;font=geist-mono&amp;border=false" />
+    <img alt="MaxSpeedVPN — Android VPN client" src="https://shieldcn.dev/header/graph.svg?title=MaxSpeedVPN&amp;subtitle=ANDROID+VPN+CLIENT&amp;logo=android&amp;logoColor=3DDC84&amp;mode=light&amp;align=left&amp;font=geist-mono&amp;border=false" />
+  </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/envywook/MaxSpeedVPN/releases"><img src="https://img.shields.io/github/v/release/envywook/MaxSpeedVPN?include_prereleases&style=for-the-badge&color=9b6dff" alt="Release"></a>
-  <a href="https://github.com/envywook/MaxSpeedVPN/actions/workflows/android.yml"><img src="https://img.shields.io/github/actions/workflow/status/envywook/MaxSpeedVPN/android.yml?branch=main&style=for-the-badge&label=Android%20CI" alt="Android CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/envywook/MaxSpeedVPN?style=for-the-badge&color=6f42c1" alt="GPL-3.0"></a>
-  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0+">
-  <img src="https://img.shields.io/badge/Kotlin-1.9-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin">
+  <a href="https://github.com/envywook/MaxSpeedVPN/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/envywook/MaxSpeedVPN/release.svg?variant=branded&amp;size=xs&amp;mode=dark" /><img alt="Latest release" src="https://shieldcn.dev/github/envywook/MaxSpeedVPN/release.svg?variant=branded&amp;size=xs&amp;mode=light" /></picture></a>
+  <a href="https://github.com/envywook/MaxSpeedVPN/actions/workflows/android.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/envywook/MaxSpeedVPN/actions.svg?variant=branded&amp;size=xs&amp;mode=dark" /><img alt="Android CI" src="https://shieldcn.dev/github/envywook/MaxSpeedVPN/actions.svg?variant=branded&amp;size=xs&amp;mode=light" /></picture></a>
+  <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/envywook/MaxSpeedVPN/license.svg?variant=branded&amp;size=xs&amp;mode=dark" /><img alt="GPL-3.0 license" src="https://shieldcn.dev/github/envywook/MaxSpeedVPN/license.svg?variant=branded&amp;size=xs&amp;mode=light" /></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Android-8.0%2B.svg?variant=branded&amp;size=xs&amp;logo=android&amp;logoColor=3DDC84&amp;mode=dark" /><img alt="Android 8.0+" src="https://shieldcn.dev/badge/Android-8.0%2B.svg?variant=branded&amp;size=xs&amp;logo=android&amp;logoColor=3DDC84&amp;mode=light" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Kotlin-1.9.svg?variant=branded&amp;size=xs&amp;logo=kotlin&amp;logoColor=7F52FF&amp;mode=dark" /><img alt="Kotlin 1.9" src="https://shieldcn.dev/badge/Kotlin-1.9.svg?variant=branded&amp;size=xs&amp;logo=kotlin&amp;logoColor=7F52FF&amp;mode=light" /></picture>
 </p>
 
 <p align="center">
@@ -17,8 +20,6 @@
 
 <p align="center">
   <a href="https://github.com/envywook/MaxSpeedVPN/releases"><strong>Скачать APK</strong></a>
-  ·
-  <a href="https://shieldcn.dev/"><strong>ShieldCN</strong></a>
   ·
   <a href="#сборка"><strong>Собрать из исходников</strong></a>
   ·
@@ -129,10 +130,6 @@ Android traffic → TUN → HEV → SOCKS 127.0.0.1:10808 → Xray → сеть
 ## Скачать
 
 Готовые сборки и описание изменений публикуются на странице [GitHub Releases](https://github.com/envywook/MaxSpeedVPN/releases). Полная история — в [CHANGELOG.md](CHANGELOG.md).
-
-## Полезная ссылка
-
-[ShieldCN](https://shieldcn.dev/) — официальный ресурс проекта.
 
 Выбирайте файл по архитектуре устройства:
 
